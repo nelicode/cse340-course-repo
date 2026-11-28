@@ -81,8 +81,31 @@ INSERT INTO category (category_name) VALUES
 ('Education');
 
 -- 4. Associate projects with at least one category
--- (Assuming your projects have IDs from 1 to 15)
+-- (Assuming my projects have IDs from 1 to 15)
 INSERT INTO project_category (project_id, category_id) VALUES
 (1, 1), (2, 2), (3, 2), (4, 3), (5, 2),
 (6, 1), (7, 1), (8, 1), (9, 1), (10, 3),
 (11, 2), (12, 2), (13, 2), (14, 2), (15, 2);
+
+-- Create roles table
+CREATE TABLE roles (
+    role_id SERIAL PRIMARY KEY,
+    role_name VARCHAR(50) UNIQUE NOT NULL,
+    role_description TEXT
+);
+
+-- Insert initial roles
+INSERT INTO roles (role_name, role_description) VALUES 
+    ('user', 'Standard user with basic access'),
+    ('admin', 'Administrator with full system access');
+
+-- Create users table
+CREATE TABLE users (
+    user_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role_id INTEGER REFERENCES roles(role_id),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
