@@ -10,11 +10,30 @@
         </p>
         <p>Username: <%= email %>
         </p>
+        <h3>Projects You're Volunteering For</h3>
+        <% if (typeof projects !=='undefined' && projects.length> 0) { %>
+            <ul style="list-style-type: none; padding: 0;">
+                <% projects.forEach(project=> { %>
+                    <li
+                        style="margin-bottom: 10px; padding: 10px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
+                        <a href="/project/<%= project.project_id %>">
+                            <%= project.title %>
+                        </a>
+                        <form action="/volunteer/<%= project.project_id %>/remove" method="POST" style="margin: 0;">
+                            <input type="hidden" name="redirectTo" value="dashboard">
+                            <button type="submit"
+                                style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer;">Remove</button>
+                        </form>
+                    </li>
+                    <% }) %>
+            </ul>
+            <% } else { %>
+                <p>You haven't signed up for any projects yet.</p>
+                <% } %>
+                    <% if (user && user.role_name==='admin' ) { %>
+                        <p><a href="/users">View All Users</a></p>
+                        <% } %>
 
-        <% if (user && user.role_name==='admin' ) { %>
-            <p><a href="/users">View All Users</a></p>
-            <% } %>
-            
     </main>
 
     <%- include('partials/footer') %>

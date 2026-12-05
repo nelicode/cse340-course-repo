@@ -1,6 +1,7 @@
 import express from 'express';
 
 import { showHomePage } from './controllers/index.js';
+import { processAddVolunteer, processRemoveVolunteer } from './controllers/volunteer.js';
 
 import {
     showProjectsPage,
@@ -92,6 +93,8 @@ router.post('/login', processLoginForm);
 router.get('/logout', processLogout);
 
 router.get('/dashboard', requireLogin, showDashboard);
+router.post('/volunteer/:projectId', requireLogin, processAddVolunteer);
+router.post('/volunteer/:projectId/remove', requireLogin, processRemoveVolunteer);
 
 router.get('/test-error', testErrorPage);
 

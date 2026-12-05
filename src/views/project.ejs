@@ -37,7 +37,35 @@
                             <% } %>
         </p>
 
-        <p><a href="/assign-categories/<%= project.project_id %>">Edit Categories</a></p>
+        <!-- Volunteer Section -->
+        <div
+            style="margin-top: 30px; padding: 15px; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 5px;">
+            <% if (user) { %> <!-- Check if user is logged in -->
+
+                <% if (isVolunteer) { %>
+                    <p style="color: green; font-weight: bold; margin-bottom: 10px;">You are volunteering for this
+                        project!</p>
+                    <form action="/volunteer/<%= project.project_id %>/remove" method="POST">
+                        <button type="submit"
+                            style="background-color: #dc3545; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer;">Remove
+                            Me as Volunteer</button>
+                    </form>
+                    <% } else { %>
+                        <form action="/volunteer/<%= project.project_id %>" method="POST">
+                            <button type="submit"
+                                style="background-color: #0d6efd; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer;">Volunteer
+                                for this project</button>
+                        </form>
+                        <% } %>
+
+                            <% } else { %>
+                                <p style="color: #6c757d; font-style: italic;">Please <a href="/login">log in</a> to
+                                    volunteer for this project.</p>
+                                <% } %>
+        </div>
+
+        <!-- Admin links -->
+        <p style="margin-top: 20px;"><a href="/assign-categories/<%= project.project_id %>">Edit Categories</a></p>
         <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
 
     </main>

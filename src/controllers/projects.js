@@ -2,6 +2,7 @@ import { getUpcomingProjects, getProjectDetails, getCategoriesByProjectId, creat
 import { getAllOrganizations } from '../models/organizations.js';
 
 import { body, validationResult } from 'express-validator';
+import { checkIfVolunteer } from '../models/volunteer.js';
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
 
@@ -37,7 +38,14 @@ const showProjectDetailsPage = async (req, res) => {
     const project = await getProjectDetails(id);
     const categories = await getCategoriesByProjectId(id);
 
-    res.render('project', { title: project.title, project, categories });
+    // Check if user is logged in and if they are a volunteer
+    let isVolunteer = false;
+    if (req.session && req.session.user) {
+        isVolunteer = await checkIfVolunteer(req.session.user.user_id, id);
+    }
+
+    // Pass isVolunteer to the view
+    res.render('project', { title: project.title, project, categories, isVolunteer });
 };
 
 const showNewProjectForm = async (req, res) => {

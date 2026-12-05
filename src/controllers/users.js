@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 import { createUser, authenticateUser, getAllUsers } from '../models/users.js'; // Updated import
+import { getProjectsByUser } from '../models/volunteer.js';
 
 const showUserRegistrationForm = (req, res) => {
     res.render('register', { title: 'Register' });
@@ -51,6 +52,7 @@ const processLoginForm = async (req, res) => {
     }
 };
 
+
 const processLogout = async (req, res) => {
     if (req.session.user) {
         delete req.session.user;
@@ -67,13 +69,26 @@ const requireLogin = (req, res, next) => {
     next();
 };
 
-const showDashboard = (req, res) => {
+const showDashboard = async (req, res) => {
     const user = req.session.user;
-    res.render('dashboard', {
-        title: 'Dashboard',
-        name: user.name,
-        email: user.email
-    });
+    try {
+        // Fetch the list of projects this user has volunteered for
+        const volunteeredProjects = await getProjectsByUser(user.user_id);
+        res.render('dashboard', {
+            title: 'Dashboard',
+            name: user.name,
+            email: user.email,
+            projects: volunteeredProjects // Pass the list 
+        });
+    } catch (error) {
+        console.error('Error loading dashboard:', error);
+        res.render('dashboard', {
+            title: 'Dashboard',
+            name: user.name,
+            email: user.email,
+            projects: [] // Render empty list if there's an error
+        });
+    }
 };
 
 const requireRole = (role) => {
