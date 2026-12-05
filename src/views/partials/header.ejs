@@ -19,10 +19,12 @@
             <li><a href="/categories">Categories</a></li>
 
             <% if (isLoggedIn) { %>
-                <%# Enlace a Users solo visible para administradores %>
+                <%# Users link is only visible to administrators %>
                     <% if (locals.user && locals.user.role_name==='admin' ) { %>
                         <li><a href="/users">Users</a></li>
                         <% } %>
+
+                        <li><a href="/dashboard">Dashboard</a></li>
 
                             <li><a href="/logout">Logout</a></li>
                             <% } else { %>
